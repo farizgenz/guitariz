@@ -77,30 +77,7 @@ label{display:block;font-weight:600;margin:14px 0 6px}
 <div id="songList"></div></div>
 <div class="row"><button class="btn ghost" id="logoutBtn" type="button">Keluar</button></div>
 </div></main>
-<footer>🎸 Admin GuitarRiz</footer><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js">
-function kompresGtr(file,max){return new Promise((res,rej)=>{
-const img=new Image();const url=URL.createObjectURL(file);
-img.onload=()=>{let w=img.width,h=img.height;
-if(Math.max(w,h)>max){const r=max/Math.max(w,h);w=Math.round(w*r);h=Math.round(h*r);}
-const c=document.createElement("canvas");c.width=w;c.height=h;
-const ctx=c.getContext("2d");ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
-ctx.drawImage(img,0,0,w,h);URL.revokeObjectURL(url);
-res(file.type==="image/png"?c.toDataURL("image/png"):c.toDataURL("image/jpeg",0.93));};
-img.onerror=rej;img.src=url;});}
-let logoData="",faviconData="";
-$("logoFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;
-logoData=await kompresGtr(f,1024);$("logoPrev").src=logoData;$("logoPrev").style.display="block";});
-$("faviconFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;
-faviconData=await kompresGtr(f,256);$("faviconPrev").src=faviconData;$("faviconPrev").style.display="block";});
-$("logoSave").onclick=async()=>{if(!logoData){$("logoMsg").textContent="Pilih gambar logo dulu.";return;}
-try{await db.collection("site").doc("settings").set({logo:logoData},{merge:true});
-$("logoMsg").textContent="Logo tersimpan ✓ langsung tampil di web.";}
-catch(e){$("logoMsg").textContent="Gagal menyimpan logo: "+e.message;}};
-$("faviconSave").onclick=async()=>{if(!faviconData){$("faviconMsg")&&0;$("logoMsg").textContent="Pilih gambar favicon dulu.";return;}
-try{await db.collection("site").doc("settings").set({favicon:faviconData},{merge:true});
-$("logoMsg").textContent="Favicon tersimpan ✓ langsung tampil di tab browser.";}
-catch(e){$("logoMsg").textContent="Gagal menyimpan favicon: "+e.message;}};
-</script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script>const firebaseConfig = {
+<footer>🎸 Admin GuitarRiz</footer><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script>const firebaseConfig = {
             apiKey: "AIzaSyCxra2OZiviyN-0u85kWOv9G7EMBnY8-EA",
             authDomain: "dbguitariz.firebaseapp.com",
             projectId: "dbguitariz",
@@ -195,4 +172,26 @@ new MutationObserver(function(){scan();}).observe(document.documentElement,{chil
 setInterval(scan,1500);
 })();
 </script>
-</body></html>
+<script>function kompresGtr(file,max){return new Promise((res,rej)=>{
+const img=new Image();const url=URL.createObjectURL(file);
+img.onload=()=>{let w=img.width,h=img.height;
+if(Math.max(w,h)>max){const r=max/Math.max(w,h);w=Math.round(w*r);h=Math.round(h*r);}
+const c=document.createElement("canvas");c.width=w;c.height=h;
+const ctx=c.getContext("2d");ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+ctx.drawImage(img,0,0,w,h);URL.revokeObjectURL(url);
+res(file.type==="image/png"?c.toDataURL("image/png"):c.toDataURL("image/jpeg",0.93));};
+img.onerror=rej;img.src=url;});}
+let logoData="",faviconData="";
+$("logoFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;
+logoData=await kompresGtr(f,1024);$("logoPrev").src=logoData;$("logoPrev").style.display="block";});
+$("faviconFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;
+faviconData=await kompresGtr(f,256);$("faviconPrev").src=faviconData;$("faviconPrev").style.display="block";});
+$("logoSave").onclick=async()=>{if(!logoData){$("logoMsg").textContent="Pilih gambar logo dulu.";return;}
+try{await db.collection("site").doc("settings").set({logo:logoData},{merge:true});
+$("logoMsg").textContent="Logo tersimpan ✓ langsung tampil di web.";}
+catch(e){$("logoMsg").textContent="Gagal menyimpan logo: "+e.message;}};
+$("faviconSave").onclick=async()=>{if(!faviconData){$("faviconMsg")&&0;$("logoMsg").textContent="Pilih gambar favicon dulu.";return;}
+try{await db.collection("site").doc("settings").set({favicon:faviconData},{merge:true});
+$("logoMsg").textContent="Favicon tersimpan ✓ langsung tampil di tab browser.";}
+catch(e){$("logoMsg").textContent="Gagal menyimpan favicon: "+e.message;}};
+</script></body></html>
