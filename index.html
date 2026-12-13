@@ -65,25 +65,33 @@ html[data-theme="light"] .az-btn{background:#e2e8f0;color:#1e293b}
 .bp-nav a{padding:10px 18px;border-radius:999px;background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.45);color:inherit;text-decoration:none;font-weight:700}
 </style>
 
+
+<style id="fullWidth">
+header,main,footer,.hwrap,#burgerPanel,.headrow{max-width:none!important;width:100%}
+header,main{padding-left:clamp(14px,3vw,40px);padding-right:clamp(14px,3vw,40px)}
+</style>
+
+
 <style id="headerDesktop">
 @media(min-width:1024px){
-header{max-width:1240px;margin:0 auto;padding:14px 24px 0;
-display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:24px}
-.biglogo{grid-column:1;text-align:left;padding:0;font-size:2rem;line-height:1}
+header{padding:0}
+.headTop{display:flex;align-items:center;gap:24px;width:100%;
+padding:14px clamp(14px,3vw,40px)}
+.biglogo{text-align:left;padding:0;font-size:2rem;line-height:1;flex:0 0 auto}
 .biglogo img{max-height:56px!important}
-.headrow{grid-column:2/4;display:flex;align-items:center;gap:14px;max-width:none;margin:0;padding:0}
+.headrow{display:flex;align-items:center;gap:14px;flex:1;max-width:none;margin:0;padding:0}
 #burgerBtn{display:none}
 .headrow .search{flex:1;max-width:480px;margin-left:auto}
 .headrow .search input{padding:10px 18px;font-size:.92rem}
 #btnTheme{width:42px;height:42px;border-radius:12px;font-size:1.1rem}
-#burgerPanel{grid-column:1/4;display:block!important;width:100%;max-width:none;
-margin:14px 0 0;padding:12px 16px;background:#1e293b;border-radius:16px}
+#burgerPanel{display:block!important;width:100%;max-width:none;margin:0;
+padding:12px clamp(14px,3vw,40px);background:#1e293b;border-radius:0}
 html[data-theme="light"] #burgerPanel{background:#e2e8f0}
 #burgerPanel .bp-title{display:none}
-.az-grid{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-.az-btn{width:38px;height:38px;flex:0 0 auto;font-size:.85rem}
+.az-grid{display:flex;justify-content:space-between;gap:6px;flex-wrap:nowrap;width:100%}
+.az-btn{flex:1 1 0;max-width:48px;height:42px;border-radius:999px;font-size:.85rem}
 .bp-nav{display:none}
-main{max-width:1240px;margin:0 auto;padding:24px}
+main{max-width:none;margin:0 auto;padding:24px clamp(14px,3vw,40px)}
 #homeView{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
 .sidebarKanan{position:sticky;top:20px;background:rgba(30,41,59,.65);border:1px solid rgba(56,189,248,.25);
 border-radius:20px;padding:20px}
@@ -91,32 +99,14 @@ html[data-theme="light"] .sidebarKanan{background:#fff}
 .sidebarKanan .sec{margin-top:0;font-size:1.05rem}
 }
 </style>
-<style id="fullWidth">
-header,main,footer,.hwrap,#burgerPanel,.headrow{max-width:none!important;width:100%}
-header,main{padding-left:clamp(14px,3vw,40px);padding-right:clamp(14px,3vw,40px)}
-</style>
-<style id="azFullWidth">
-@media(min-width:1024px){
-#burgerPanel{margin-left:calc(-1 * clamp(14px,3vw,40px));margin-right:calc(-1 * clamp(14px,3vw,40px));
-padding-left:clamp(14px,3vw,40px);padding-right:clamp(14px,3vw,40px);border-radius:0}
-.az-grid{display:flex;justify-content:space-between;gap:6px;flex-wrap:nowrap;width:100%}
-.az-btn{flex:1 1 0;max-width:48px;height:42px;border-radius:999px}
-}
-</style>
-<style id="azFullWidth2">
-@media(min-width:1024px){
-body{overflow-x:hidden}
-#burgerPanel{position:relative;left:50%;transform:translateX(-50%);
-width:100vw;max-width:100vw;margin:14px 0 0;
-padding-left:clamp(14px,3vw,40px);padding-right:clamp(14px,3vw,40px)}
-}
-</style>
 </head><body><header>
+<div class="headTop">
 <div class="biglogo" id="bigLogo"><span class="g1">Guita</span><span class="guitar">🎸</span><span class="g1">R</span><span class="g2">iz</span></div>
 <div class="headrow">
 <button id="burgerBtn" type="button" aria-label="Menu">☰</button>
 <div class="search"><input id="search" placeholder="🔍  Cari lagu..."></div>
 <button id="btnTheme" type="button" aria-label="Tema">🌙</button>
+</div>
 </div>
 <div id="burgerPanel" style="display:none">
   <div class="bp-title">CARI BERDASARKAN ARTIS</div>
