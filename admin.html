@@ -51,7 +51,7 @@ label{display:block;font-weight:600;margin:14px 0 6px}
 <div class="row" style="margin-top:16px"><button class="btn" id="loginBtn" type="button" style="flex:1">Masuk</button></div>
 <div class="row" style="margin-top:10px"><button class="btn ghost" id="regBtn" type="button" style="flex:1">Daftar</button><button class="btn ghost" id="resetBtn" type="button" style="flex:1">Lupa Password</button></div>
 <div class="note" id="loginMsg" style="margin-top:10px"></div></div>
-<div class="card" id="logoCard" style="display:none"><h2 style="margin-top:0">🖼️ Logo &amp; Favicon Web</h2>
+<div class="card" id="logoCard" hidden><h2 style="margin-top:0">🖼️ Logo &amp; Favicon Web</h2>
 <label>Upload logo web (menggantikan tulisan GuitaRiz di header)</label>
 <input id="logoFile" type="file" accept="image/*">
 <img id="logoPrev" alt="" style="display:none;max-width:280px;border-radius:14px;margin-top:10px">
@@ -120,7 +120,7 @@ $("regBtn").onclick=async()=>{try{await auth.createUserWithEmailAndPassword($("e
 $("resetBtn").onclick=async()=>{try{await auth.sendPasswordResetEmail($("email").value.trim());$("loginMsg").textContent="Link reset dikirim ke email ✓";}catch(e){$("loginMsg").textContent=e.message;}};
 ["email","pass"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click();}));
 $("logoutBtn").onclick=()=>auth.signOut();
-auth.onAuthStateChanged(u=>{$("loginCard").hidden=!!u;$("panel").hidden=!u;if(u)loadAll();});
+auth.onAuthStateChanged(u=>{$("loginCard").hidden=!!u;$("panel").hidden=!u;$("logoCard").hidden=!u;if(u)loadAll();});
 function loadAll(){
   db.collection("chords").orderBy("createdAt","desc").onSnapshot(snap=>{
     SONGS=snap.docs.map(d=>({id:d.id,...d.data()}));paintList();
