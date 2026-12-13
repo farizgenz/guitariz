@@ -41,16 +41,46 @@ label{display:block;font-weight:600;margin:14px 0 6px}
 .eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:1.15rem;cursor:pointer}
 .note{color:#94a3b8;font-size:.92rem}
 .artist-link{display:inline-block;margin:4px;padding:8px 14px;border-radius:999px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.4);cursor:pointer;font-weight:600}
-</style></head><body><header><div class="hwrap">
-<a class="logo" href="./">🎸 Guitar<span>Riz</span></a>
-<div class="tag">Belajar Gitar Bareng Fariz</div>
-<nav><a href="./">Beranda</a><a href="#artis" id="navArtis">Artis</a><button id="btnTheme" type="button">🌙</button></nav>
-</div></header>
+</style><style id="headerBaru">
+.biglogo{text-align:center;padding:26px 10px 6px;font-size:clamp(2.6rem,10vw,4.2rem);font-weight:800;letter-spacing:-.02em;line-height:1}
+.biglogo .g1{color:#38bdf8}.biglogo .g2{color:#fff}
+html[data-theme="light"] .biglogo .g2{color:#1e293b}
+.biglogo .guitar{display:inline-block;transform:rotate(18deg) translateY(-.32em);font-size:.62em;margin:0 -.08em;filter:drop-shadow(0 0 10px rgba(56,189,248,.8))}
+.headrow{display:flex;align-items:center;gap:14px;max-width:1100px;margin:0 auto;padding:14px 16px 18px}
+#burgerBtn{background:none;border:none;color:inherit;font-size:1.9rem;cursor:pointer;padding:6px 10px;line-height:1}
+.headrow .search{flex:1;margin:0;max-width:none}
+.headrow .search input{border-radius:999px;padding:15px 22px;background:#334155;border-color:transparent;color:#fff}
+html[data-theme="light"] .headrow .search input{background:#e2e8f0;color:#1e293b}
+#btnTheme{width:56px;height:56px;border-radius:16px;border:1px solid rgba(56,189,248,.4);background:#1e293b;font-size:1.4rem;cursor:pointer;flex:0 0 auto}
+html[data-theme="light"] #btnTheme{background:#fff}
+#burgerPanel{max-width:1100px;margin:0 auto;padding:10px 16px 26px}
+#burgerPanel .bp-title{letter-spacing:.18em;font-size:.85rem;font-weight:700;color:#94a3b8;margin:14px 0}
+.az-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+@media(max-width:760px){.az-grid{gap:12px}}
+.az-btn{aspect-ratio:1;border-radius:50%;border:none;background:#334155;color:#fff;font:inherit;font-weight:800;font-size:1.15rem;cursor:pointer;transition:transform .15s,background .15s}
+html[data-theme="light"] .az-btn{background:#e2e8f0;color:#1e293b}
+.az-btn:hover,.az-btn.on{background:#38bdf8;color:#082f49;transform:scale(1.06)}
+.bp-nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.bp-nav a{padding:10px 18px;border-radius:999px;background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.45);color:inherit;text-decoration:none;font-weight:700}
+</style>
+</head><body><header>
+<div class="biglogo"><span class="g1">Guita</span><span class="guitar">🎸</span><span class="g1">R</span><span class="g2">iz</span></div>
+<div class="headrow">
+<button id="burgerBtn" type="button" aria-label="Menu">✕</button>
+<div class="search"><input id="search" placeholder="🔍  Cari lagu..."></div>
+<button id="btnTheme" type="button" aria-label="Tema">🌙</button>
+</div>
+<div id="burgerPanel">
+  <div class="bp-title">CARI BERDASARKAN ARTIS</div>
+  <div class="az-grid" id="azGrid"></div>
+  <div id="azArtists" style="margin-top:16px"></div>
+  <div class="bp-nav"><a href="./">🏠 Beranda</a><a href="#artis">⭐ Semua Artis</a><a href="./admin.html">🔐 Admin</a></div>
+</div>
+</header>
 <main>
 <div id="homeView">
   <div class="hero"><h1>Chord Gitar <b>Dasar</b> 🎸</h1>
   <p>Kumpulan chord &amp; lirik lagu Indonesia dan mancanegara, mudah dimainkan pemula.</p>
-  <div class="search"><input id="search" placeholder="🔍 Cari lagu atau artis…"></div>
   <div class="chips" id="genreChips"></div></div>
   <h2 class="sec">🔥 Chord Terbaru</h2>
   <div class="grid" id="songGrid"><p class="note">Memuat chord…</p></div>
@@ -101,7 +131,7 @@ $("btnTheme").onclick=()=>{
 };
 db.collection("chords").orderBy("createdAt","desc").onSnapshot(snap=>{
   SONGS=snap.docs.map(d=>({id:d.id,...d.data()}));
-  paintGenres();paintSongs();paintArtists();route();
+  paintGenres();paintSongs();paintArtists();paintAZ();route();
 },e=>{$("songGrid").innerHTML='<p class="note">Gagal memuat: '+esc(e.message)+'</p>';});
 function paintGenres(){
   const gs=["Semua",...new Set(SONGS.map(s=>s.genre).filter(Boolean))];
@@ -123,6 +153,31 @@ function paintArtists(){
   document.querySelectorAll(".artist-link").forEach(el=>el.onclick=()=>{
     artistFilter=el.dataset.a;genre="Semua";paintGenres();paintSongs();
     window.scrollTo({top:0,behavior:"smooth"});
+  });
+}
+
+$("burgerBtn").onclick=()=>{
+  const panel=$("burgerPanel");
+  const open=panel.style.display!=="none";
+  panel.style.display=open?"none":"";
+  $("burgerBtn").textContent=open?"☰":"✕";
+};
+function paintAZ(){
+  const letters=["0-9",..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
+  $("azGrid").innerHTML=letters.map(l=>'<button class="az-btn" data-l="'+l+'" type="button">'+l+'</button>').join("");
+  document.querySelectorAll(".az-btn").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll(".az-btn").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");
+    const l=b.dataset.l;
+    const names=[...new Set(SONGS.map(s=>s.artist).filter(Boolean))].sort()
+      .filter(n=>l==="0-9"?/^[0-9]/.test(n):n.toUpperCase().startsWith(l));
+    $("azArtists").innerHTML=names.length?names.map(n=>'<span class="artist-link" data-a="'+esc(n)+'">'+esc(n)+'</span>').join("")
+      :'<p class="note">Belum ada artis berawalan '+l+'.</p>';
+    document.querySelectorAll("#azArtists .artist-link").forEach(el=>el.onclick=()=>{
+      artistFilter=el.dataset.a;genre="Semua";paintGenres();paintSongs();
+      $("burgerPanel").style.display="none";$("burgerBtn").textContent="☰";
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
   });
 }
 $("search").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();paintSongs();});
