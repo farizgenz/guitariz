@@ -64,22 +64,31 @@ html[data-theme="light"] .az-btn{background:#e2e8f0;color:#1e293b}
 .bp-nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .bp-nav a{padding:10px 18px;border-radius:999px;background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.45);color:inherit;text-decoration:none;font-weight:700}
 </style>
+
 <style id="headerDesktop">
 @media(min-width:1024px){
-header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:28px;
-max-width:1400px;margin:0 auto;padding:18px 28px 0}
-.biglogo{grid-column:1;text-align:left;padding:0;font-size:3.2rem}
-.biglogo img{max-height:92px!important}
-.headrow{grid-column:2/4;display:flex;align-items:center;gap:18px;max-width:none;margin:0;padding:0}
+header{max-width:1240px;margin:0 auto;padding:14px 24px 0;
+display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:24px}
+.biglogo{grid-column:1;text-align:left;padding:0;font-size:2rem;line-height:1}
+.biglogo img{max-height:56px!important}
+.headrow{grid-column:2/4;display:flex;align-items:center;gap:14px;max-width:none;margin:0;padding:0}
 #burgerBtn{display:none}
-.headrow .search{flex:1;max-width:620px;margin-left:auto}
-#burgerPanel{grid-column:1/4;display:block!important;max-width:none;width:100%;
-margin:18px calc(50% - 50vw) 0;padding:16px 28px;background:#1e293b}
+.headrow .search{flex:1;max-width:480px;margin-left:auto}
+.headrow .search input{padding:10px 18px;font-size:.92rem}
+#btnTheme{width:42px;height:42px;border-radius:12px;font-size:1.1rem}
+#burgerPanel{grid-column:1/4;display:block!important;width:100%;max-width:none;
+margin:14px 0 0;padding:12px 16px;background:#1e293b;border-radius:16px}
 html[data-theme="light"] #burgerPanel{background:#e2e8f0}
 #burgerPanel .bp-title{display:none}
-.az-grid{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
-.az-btn{width:54px;height:54px;flex:0 0 auto;font-size:1rem}
+.az-grid{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.az-btn{width:38px;height:38px;flex:0 0 auto;font-size:.85rem}
 .bp-nav{display:none}
+main{max-width:1240px;margin:0 auto;padding:24px}
+#homeView{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
+.sidebarKanan{position:sticky;top:20px;background:rgba(30,41,59,.65);border:1px solid rgba(56,189,248,.25);
+border-radius:20px;padding:20px}
+html[data-theme="light"] .sidebarKanan{background:#fff}
+.sidebarKanan .sec{margin-top:0;font-size:1.05rem}
 }
 </style>
 </head><body><header>
@@ -98,15 +107,19 @@ html[data-theme="light"] #burgerPanel{background:#e2e8f0}
 </header>
 <main>
 <div id="homeView">
+<div class="bodyKiri">
   <div class="hero"><h1>Chord Gitar <b>Dasar</b> 🎸</h1>
   <p>Kumpulan chord &amp; lirik lagu Indonesia dan mancanegara, mudah dimainkan pemula.</p>
   <div class="chips" id="genreChips"></div></div>
   <h2 class="sec">🔥 Chord Terbaru</h2>
   <div class="grid" id="songGrid"><p class="note">Memuat chord…</p></div>
+</div>
+<aside class="sidebarKanan">
   <h2 class="sec" id="artis">⭐ Cari Berdasarkan Artis</h2>
   <div id="artistList"></div>
   <h2 class="sec">Tentang Kami</h2>
   <p class="note" style="line-height:1.8">GuitarRiz adalah website kumpulan chord kunci gitar dasar yang dapat diakses dengan mudah secara online, hadir sejak 2010 dan aktif sejak 2014. Kami mengarsipkan sebanyak mungkin chord gitar disertai lirik lagu untuk mempermudah pemula belajar gitar — lagu Indonesia dan mancanegara, berbagai genre: Pop, Rock, Dangdut, Hip hop, Ska, Reggae, dan lainnya. Ada fitur transpose untuk memilih nada yang cocok dengan suaramu.</p>
+</aside>
 </div>
 <div id="songView" hidden>
   <button class="btn ghost" id="backBtn" type="button">← Kembali</button>
