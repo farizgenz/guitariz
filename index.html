@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Roboto+Mono&display=swap" rel="stylesheet"><title>GuitarRiz - Belajar Gitar Bareng Fariz</title><style>*{box-sizing:border-box}body{margin:0;font-family:Poppins,system-ui,sans-serif;background:#0f172a;color:#e2e8f0;min-height:100dvh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60vmax 60vmax at 15% -10%,rgba(56,189,248,.35),transparent 60%),radial-gradient(55vmax 55vmax at 90% 110%,rgba(168,85,247,.3),transparent 60%),linear-gradient(160deg,#0f172a,#1e293b)}
+html[data-theme="light"] body{background:#f8fafc;color:#1e293b}
+html[data-theme="light"] body::before{background:radial-gradient(60vmax 60vmax at 15% -10%,rgba(56,189,248,.35),transparent 60%),radial-gradient(55vmax 55vmax at 90% 110%,rgba(168,85,247,.25),transparent 60%),linear-gradient(160deg,#f8fafc,#e0f2fe)}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(15,23,42,.75);border-bottom:1px solid rgba(56,189,248,.35)}
+html[data-theme="light"] header{background:rgba(248,250,252,.8)}
+.hwrap{max-width:1100px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:1.5rem;font-weight:800;color:#38bdf8;text-decoration:none}.logo span{color:#fff}
+html[data-theme="light"] .logo span{color:#1e293b}
+.tag{font-size:.75rem;color:#94a3b8}
+nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+nav a,nav button{color:inherit;text-decoration:none;background:none;border:none;font:inherit;font-weight:600;padding:8px 12px;border-radius:999px;cursor:pointer}
+nav a:hover,nav button:hover{background:rgba(56,189,248,.2)}
+main{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+.hero{text-align:center;padding:34px 10px 10px}.hero h1{font-size:clamp(2rem,7vw,3.2rem);margin:0}
+.hero h1 b{color:#38bdf8}.hero p{color:#94a3b8}
+.search{display:flex;gap:8px;max-width:640px;margin:20px auto}
+input,textarea,select{width:100%;padding:13px 16px;border-radius:16px;border:1px solid rgba(56,189,248,.45);background:rgba(255,255,255,.08);color:inherit;font:inherit}
+html[data-theme="light"] input,html[data-theme="light"] textarea,html[data-theme="light"] select{background:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.chip{padding:8px 16px;border-radius:999px;border:1px solid rgba(56,189,248,.5);background:rgba(56,189,248,.12);color:inherit;cursor:pointer;font:inherit;font-weight:600}
+.chip.on{background:#38bdf8;color:#082f49}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:16px 0}
+.card{background:rgba(30,41,59,.72);border:1px solid rgba(56,189,248,.3);border-radius:20px;padding:18px;cursor:pointer;transition:transform .2s;backdrop-filter:blur(12px)}
+html[data-theme="light"] .card{background:rgba(255,255,255,.85)}
+.card:hover{transform:translateY(-4px)}
+.card b{font-size:1.05rem}.card .artist{color:#38bdf8;font-weight:600}
+.badge{display:inline-block;font-size:.72rem;padding:3px 10px;border-radius:999px;background:rgba(56,189,248,.2);margin:8px 4px 0 0}
+h2.sec{margin:30px 0 6px}
+pre.chord{font-family:"Roboto Mono",monospace;white-space:pre-wrap;line-height:1.9;font-size:1rem;background:rgba(30,41,59,.72);border:1px solid rgba(56,189,248,.3);border-radius:20px;padding:22px;overflow-x:auto}
+html[data-theme="light"] pre.chord{background:rgba(255,255,255,.9)}
+pre.chord b{color:#38bdf8}
+.btn{padding:11px 20px;border:none;border-radius:999px;background:linear-gradient(90deg,#0284c7,#38bdf8);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;border:1.5px solid #38bdf8;color:#38bdf8}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+footer{text-align:center;color:#94a3b8;padding:26px 16px;border-top:1px solid rgba(56,189,248,.25)}
+footer a{color:#38bdf8;text-decoration:none;margin:0 8px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+.pass-wrap{position:relative}.pass-wrap input{padding-right:48px}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:1.15rem;cursor:pointer}
+.note{color:#94a3b8;font-size:.92rem}
+.artist-link{display:inline-block;margin:4px;padding:8px 14px;border-radius:999px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.4);cursor:pointer;font-weight:600}
+</style></head><body><header><div class="hwrap">
+<a class="logo" href="./">🎸 Guitar<span>Riz</span></a>
+<div class="tag">Belajar Gitar Bareng Fariz</div>
+<nav><a href="./">Beranda</a><a href="#artis" id="navArtis">Artis</a><button id="btnTheme" type="button">🌙</button></nav>
+</div></header>
+<main>
+<div id="homeView">
+  <div class="hero"><h1>Chord Gitar <b>Dasar</b> 🎸</h1>
+  <p>Kumpulan chord &amp; lirik lagu Indonesia dan mancanegara, mudah dimainkan pemula.</p>
+  <div class="search"><input id="search" placeholder="🔍 Cari lagu atau artis…"></div>
+  <div class="chips" id="genreChips"></div></div>
+  <h2 class="sec">🔥 Chord Terbaru</h2>
+  <div class="grid" id="songGrid"><p class="note">Memuat chord…</p></div>
+  <h2 class="sec" id="artis">⭐ Cari Berdasarkan Artis</h2>
+  <div id="artistList"></div>
+  <h2 class="sec">Tentang Kami</h2>
+  <p class="note" style="line-height:1.8">GuitarRiz adalah website kumpulan chord kunci gitar dasar yang dapat diakses dengan mudah secara online, hadir sejak 2010 dan aktif sejak 2014. Kami mengarsipkan sebanyak mungkin chord gitar disertai lirik lagu untuk mempermudah pemula belajar gitar — lagu Indonesia dan mancanegara, berbagai genre: Pop, Rock, Dangdut, Hip hop, Ska, Reggae, dan lainnya. Ada fitur transpose untuk memilih nada yang cocok dengan suaramu.</p>
+</div>
+<div id="songView" hidden>
+  <button class="btn ghost" id="backBtn" type="button">← Kembali</button>
+  <h1 id="songTitle" style="margin:16px 0 2px"></h1>
+  <div id="songMeta" class="note"></div>
+  <div class="row" style="margin:16px 0">
+    <span style="font-weight:700">Transpose:</span>
+    <button class="btn ghost" id="trDown" type="button">− Nada</button>
+    <b id="trVal">0</b>
+    <button class="btn ghost" id="trUp" type="button">+ Nada</button>
+    <button class="btn ghost" id="fontDown" type="button">A−</button>
+    <button class="btn ghost" id="fontUp" type="button">A+</button>
+    <button class="btn" id="autoScroll" type="button">▶ Auto Scroll</button>
+    <button class="btn ghost" id="shareBtn" type="button">🔗 Salin Link</button>
+  </div>
+  <pre class="chord" id="songContent"></pre>
+</div>
+</main>
+<footer>🎸 GuitarRiz — Belajar Gitar Bareng Fariz<br>
+<a href="mailto:guitarriz.official@gmail.com">Contact</a>·<a href="./admin.html">Admin</a>
+<div class="note" style="margin-top:8px">Dukung terus karya Musik Anak Bangsa 🇮🇩</div></footer><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script>const firebaseConfig = {
+            apiKey: "AIzaSyCxra2OZiviyN-0u85kWOv9G7EMBnY8-EA",
+            authDomain: "dbguitariz.firebaseapp.com",
+            projectId: "dbguitariz",
+            storageBucket: "dbguitariz.firebasestorage.app",
+            messagingSenderId: "131893432428",
+            appId: "1:131893432428:web:1fb208b3fcbd40589d8849"
+        };
+firebase.initializeApp(firebaseConfig);
+const db=firebase.firestore();
+const $=id=>document.getElementById(id);
+const esc=x=>String(x||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+let SONGS=[],genre="Semua",query="",artistFilter="",current=null,transpose=0,fontSize=16,scrollTimer=null;
+const savedTheme=localStorage.getItem("guitarizTheme");
+if(savedTheme)document.documentElement.dataset.theme=savedTheme;
+$("btnTheme").textContent=document.documentElement.dataset.theme==="light"?"☀️":"🌙";
+$("btnTheme").onclick=()=>{
+  const next=document.documentElement.dataset.theme==="light"?"dark":"light";
+  document.documentElement.dataset.theme=next;localStorage.setItem("guitarizTheme",next);
+  $("btnTheme").textContent=next==="light"?"☀️":"🌙";
+};
+db.collection("chords").orderBy("createdAt","desc").onSnapshot(snap=>{
+  SONGS=snap.docs.map(d=>({id:d.id,...d.data()}));
+  paintGenres();paintSongs();paintArtists();route();
+},e=>{$("songGrid").innerHTML='<p class="note">Gagal memuat: '+esc(e.message)+'</p>';});
+function paintGenres(){
+  const gs=["Semua",...new Set(SONGS.map(s=>s.genre).filter(Boolean))];
+  $("genreChips").innerHTML=gs.map(g=>'<button class="chip'+(g===genre?" on":"")+'" data-g="'+esc(g)+'" type="button">'+esc(g)+'</button>').join("");
+  document.querySelectorAll("#genreChips .chip").forEach(b=>b.onclick=()=>{genre=b.dataset.g;artistFilter="";paintGenres();paintSongs();});
+}
+function paintSongs(){
+  const list=SONGS.filter(s=>(genre==="Semua"||s.genre===genre)
+    &&(!artistFilter||s.artist===artistFilter)
+    &&((s.title||"").toLowerCase().includes(query)||(s.artist||"").toLowerCase().includes(query)));
+  $("songGrid").innerHTML=list.map(s=>'<div class="card" data-id="'+s.id+'"><b>'+esc(s.title)+'</b><div class="artist">'+esc(s.artist)+'</div>'
+    +(s.genre?'<span class="badge">'+esc(s.genre)+'</span>':"")+(s.key?'<span class="badge">Nada '+esc(s.key)+'</span>':"")+'</div>').join("")
+    ||'<p class="note">Tidak ada chord yang cocok.</p>';
+  document.querySelectorAll("#songGrid .card").forEach(el=>el.onclick=()=>openSong(el.dataset.id));
+}
+function paintArtists(){
+  const names=[...new Set(SONGS.map(s=>s.artist).filter(Boolean))].sort();
+  $("artistList").innerHTML=names.map(n=>'<span class="artist-link" data-a="'+esc(n)+'">'+esc(n)+'</span>').join("");
+  document.querySelectorAll(".artist-link").forEach(el=>el.onclick=()=>{
+    artistFilter=el.dataset.a;genre="Semua";paintGenres();paintSongs();
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+}
+$("search").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();paintSongs();});
+const NOTES=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+const FLAT={Db:"C#",Eb:"D#",Gb:"F#",Ab:"G#",Bb:"A#"};
+function shiftChord(ch,n){
+  const m=ch.match(/^([A-G][#b]?)(.*)$/);if(!m)return ch;
+  let root=FLAT[m[1]]||m[1];
+  const i=NOTES.indexOf(root);if(i<0)return ch;
+  let rest=m[2].replace(/\/([A-G][#b]?)/,(x,b)=>"/"+NOTES[(NOTES.indexOf(FLAT[b]||b)+n+120)%12]);
+  return NOTES[(i+n+120)%12]+rest;
+}
+function renderContent(){
+  if(!current)return;
+  const chordRe=/\b([A-G][#b]?(?:maj7|maj|min7|min|m7|m|dim|aug|sus2|sus4|add9|7|6|9|11|13)?(?:\/[A-G][#b]?)?)\b/g;
+  $("songContent").innerHTML=esc(current.content).replace(chordRe,(m,c)=>"<b>"+shiftChord(c,transpose)+"</b>");
+  $("songContent").style.fontSize=fontSize+"px";
+  $("trVal").textContent=(transpose>0?"+":"")+transpose;
+}
+function openSong(id){
+  current=SONGS.find(s=>s.id===id);if(!current)return;
+  transpose=0;
+  $("homeView").hidden=true;$("songView").hidden=false;
+  $("songTitle").textContent=current.title;
+  $("songMeta").textContent=current.artist+(current.genre?" · "+current.genre:"")+(current.key?" · Nada dasar "+current.key:"");
+  document.title=current.title+" - "+current.artist+" | GuitarRiz";
+  if(location.hash!=="#/chord/"+id)history.pushState(null,"","#/chord/"+encodeURIComponent(id));
+  renderContent();window.scrollTo({top:0});
+}
+function showHome(){
+  stopScroll();current=null;
+  $("songView").hidden=true;$("homeView").hidden=false;
+  document.title="GuitarRiz - Belajar Gitar Bareng Fariz";
+}
+function route(){
+  const m=location.hash.match(/^#\/chord\/(.+)$/);
+  if(m&&SONGS.length){openSong(decodeURIComponent(m[1]));}
+  else if(!m&&current){showHome();}
+}
+window.addEventListener("hashchange",route);
+$("backBtn").onclick=()=>{history.pushState(null,"","./");showHome();};
+$("shareBtn").onclick=async()=>{
+  const url=location.href;
+  try{await navigator.clipboard.writeText(url);$("shareBtn").textContent="✓ Link Tersalin";}
+  catch(e){prompt("Salin link chord ini:",url);}
+  setTimeout(()=>$("shareBtn").textContent="🔗 Salin Link",2000);
+};
+$("trUp").onclick=()=>{transpose++;renderContent();};
+$("trDown").onclick=()=>{transpose--;renderContent();};
+$("fontUp").onclick=()=>{fontSize=Math.min(26,fontSize+1);renderContent();};
+$("fontDown").onclick=()=>{fontSize=Math.max(12,fontSize-1);renderContent();};
+function stopScroll(){if(scrollTimer){clearInterval(scrollTimer);scrollTimer=null;$("autoScroll").textContent="▶ Auto Scroll";}}
+$("autoScroll").onclick=()=>{
+  if(scrollTimer){stopScroll();return;}
+  $("autoScroll").textContent="⏸ Berhenti";
+  scrollTimer=setInterval(()=>window.scrollBy(0,1),50);
+};
+</script></body></html>
