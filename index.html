@@ -64,7 +64,7 @@ html[data-theme="light"] .az-btn{background:#e2e8f0;color:#1e293b}
 .bp-nav a{padding:10px 18px;border-radius:999px;background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.45);color:inherit;text-decoration:none;font-weight:700}
 </style>
 </head><body><header>
-<div class="biglogo"><span class="g1">Guita</span><span class="guitar">🎸</span><span class="g1">R</span><span class="g2">iz</span></div>
+<div class="biglogo" id="bigLogo"><span class="g1">Guita</span><span class="guitar">🎸</span><span class="g1">R</span><span class="g2">iz</span></div>
 <div class="headrow">
 <button id="burgerBtn" type="button" aria-label="Menu">☰</button>
 <div class="search"><input id="search" placeholder="🔍  Cari lagu..."></div>
@@ -129,6 +129,15 @@ $("btnTheme").onclick=()=>{
   document.documentElement.dataset.theme=next;localStorage.setItem("guitarizTheme",next);
   $("btnTheme").textContent=next==="light"?"☀️":"🌙";
 };
+
+db.collection("site").doc("settings")/*siteSettings*/.onSnapshot(function(doc){
+var d=doc.data()||{};
+if(d.logo){var el=document.getElementById("bigLogo");
+el.innerHTML='<img src="'+d.logo+'" alt="GuitarRiz" style="max-width:min(420px,86vw);max-height:150px;object-fit:contain">';}
+if(d.favicon){var l=document.querySelector('link[rel="icon"]');
+if(!l){l=document.createElement("link");l.rel="icon";document.head.appendChild(l);}
+l.href=d.favicon;}
+},function(){});
 db.collection("chords").orderBy("createdAt","desc").onSnapshot(snap=>{
   SONGS=snap.docs.map(d=>({id:d.id,...d.data()}));
   paintGenres();paintSongs();paintArtists();paintAZ();route();
