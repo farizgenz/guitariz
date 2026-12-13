@@ -95,6 +95,14 @@ html[data-theme="light"] .sidebarKanan{background:#fff}
 header,main,footer,.hwrap,#burgerPanel,.headrow{max-width:none!important;width:100%}
 header,main{padding-left:clamp(14px,3vw,40px);padding-right:clamp(14px,3vw,40px)}
 </style>
+<style id="azFullWidth">
+@media(min-width:1024px){
+#burgerPanel{margin-left:calc(-1 * clamp(14px,3vw,40px));margin-right:calc(-1 * clamp(14px,3vw,40px));
+padding-left:clamp(14px,3vw,40px);padding-right:clamp(14px,3vw,40px);border-radius:0}
+.az-grid{display:flex;justify-content:space-between;gap:6px;flex-wrap:nowrap;width:100%}
+.az-btn{flex:1 1 0;max-width:48px;height:42px;border-radius:999px}
+}
+</style>
 </head><body><header>
 <div class="biglogo" id="bigLogo"><span class="g1">Guita</span><span class="guitar">🎸</span><span class="g1">R</span><span class="g2">iz</span></div>
 <div class="headrow">
