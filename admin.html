@@ -115,10 +115,10 @@ function paintList(){
   const q=$("adminSearch").value.trim().toLowerCase();
   const list=SONGS.filter(s=>(s.title||"").toLowerCase().includes(q)||(s.artist||"").toLowerCase().includes(q));
   $("count").textContent=SONGS.length;
-  var genres=[...new Set(songs.map(x=>x.genre).filter(Boolean))].sort();
-$("genreList").innerHTML=genres.length?genres.map(g=>'<div class="row" style="padding:8px 0;border-bottom:1px solid rgba(56,189,248,.2)"><span style="flex:1">🎼 '+esc(g)+' <span class="note">('+songs.filter(x=>x.genre===g).length+' chord)</span></span><button class="btn ghost" data-delgenre="'+esc(g)+'" type="button" style="color:#ef4444">✕ Hapus</button></div>').join(""):'<p class="note">Belum ada kategori genre.</p>';
+  var genres=[...new Set(SONGS.map(x=>x.genre).filter(Boolean))].sort();
+$("genreList").innerHTML=genres.length?genres.map(g=>'<div class="row" style="padding:8px 0;border-bottom:1px solid rgba(56,189,248,.2)"><span style="flex:1">🎼 '+esc(g)+' <span class="note">('+SONGS.filter(x=>x.genre===g).length+' chord)</span></span><button class="btn ghost" data-delgenre="'+esc(g)+'" type="button" style="color:#ef4444">✕ Hapus</button></div>').join(""):'<p class="note">Belum ada kategori genre.</p>';
 document.querySelectorAll("[data-delgenre]").forEach(b=>b.onclick=async()=>{var g=b.dataset.delgenre;
-var targets=songs.filter(x=>x.genre===g);
+var targets=SONGS.filter(x=>x.genre===g);
 if(!confirm('Hapus kategori genre "'+g+'"? Genre dilepas dari '+targets.length+' chord.'))return;
 try{for(var t of targets)await db.collection("chords").doc(t.id).update({genre:""});}catch(e){alert("Gagal: "+e.message);}});
 $("songList").innerHTML=list.map(s=>'<div class="row" style="padding:10px 0;border-bottom:1px solid rgba(56,189,248,.2)"><span style="flex:1"><b>'+esc(s.title)+'</b><br><span class="note">'+esc(s.artist)+(s.genre?" · "+esc(s.genre):"")+'</span></span>'
