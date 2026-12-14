@@ -56,6 +56,9 @@ header,main{padding-left:clamp(14px,3vw,40px);padding-right:clamp(14px,3vw,40px)
 <div class="row" style="margin-top:16px"><button class="btn" id="loginBtn" type="button" style="flex:1">Masuk</button></div>
 <div class="row" style="margin-top:10px"><button class="btn ghost" id="regBtn" type="button" style="flex:1">Daftar</button><button class="btn ghost" id="resetBtn" type="button" style="flex:1">Lupa Password</button></div>
 <div class="note" id="loginMsg" style="margin-top:10px"></div></div>
+<div class="card" id="genreCard" hidden><h2>🎼 Kategori Genre</h2>
+<p class="note">Klik ✕ untuk menghapus kategori genre. Genre akan dilepas dari chord yang memakainya, chord-nya tidak ikut terhapus.</p>
+<div id="genreList"></div></div>
 <div class="card" id="logoCard" hidden><h2 style="margin-top:0">🖼️ Logo &amp; Favicon Web</h2>
 <label>Upload logo web (menggantikan tulisan GuitaRiz di header)</label>
 <input id="logoFile" type="file" accept="image/*">
@@ -102,7 +105,7 @@ $("regBtn").onclick=async()=>{try{await auth.createUserWithEmailAndPassword($("e
 $("resetBtn").onclick=async()=>{try{await auth.sendPasswordResetEmail($("email").value.trim());$("loginMsg").textContent="Link reset dikirim ke email ✓";}catch(e){$("loginMsg").textContent=e.message;}};
 ["email","pass"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click();}));
 $("logoutBtn").onclick=()=>auth.signOut();
-auth.onAuthStateChanged(u=>{$("loginCard").hidden=!!u;$("panel").hidden=!u;$("logoCard").hidden=!u;if(u)loadAll();});
+auth.onAuthStateChanged(u=>{$("loginCard").hidden=!!u;$("panel").hidden=!u;$("logoCard").hidden=!u;var gc=document.getElementById("genreCard");if(gc)gc.hidden=!u;if(u)loadAll();});
 function loadAll(){
   db.collection("chords").orderBy("createdAt","desc").onSnapshot(snap=>{
     SONGS=snap.docs.map(d=>({id:d.id,...d.data()}));paintList();
@@ -112,7 +115,13 @@ function paintList(){
   const q=$("adminSearch").value.trim().toLowerCase();
   const list=SONGS.filter(s=>(s.title||"").toLowerCase().includes(q)||(s.artist||"").toLowerCase().includes(q));
   $("count").textContent=SONGS.length;
-  $("songList").innerHTML=list.map(s=>'<div class="row" style="padding:10px 0;border-bottom:1px solid rgba(56,189,248,.2)"><span style="flex:1"><b>'+esc(s.title)+'</b><br><span class="note">'+esc(s.artist)+(s.genre?" · "+esc(s.genre):"")+'</span></span>'
+  var genres=[...new Set(songs.map(x=>x.genre).filter(Boolean))].sort();
+$("genreList").innerHTML=genres.length?genres.map(g=>'<div class="row" style="padding:8px 0;border-bottom:1px solid rgba(56,189,248,.2)"><span style="flex:1">🎼 '+esc(g)+' <span class="note">('+songs.filter(x=>x.genre===g).length+' chord)</span></span><button class="btn ghost" data-delgenre="'+esc(g)+'" type="button" style="color:#ef4444">✕ Hapus</button></div>').join(""):'<p class="note">Belum ada kategori genre.</p>';
+document.querySelectorAll("[data-delgenre]").forEach(b=>b.onclick=async()=>{var g=b.dataset.delgenre;
+var targets=songs.filter(x=>x.genre===g);
+if(!confirm('Hapus kategori genre "'+g+'"? Genre dilepas dari '+targets.length+' chord.'))return;
+try{for(var t of targets)await db.collection("chords").doc(t.id).update({genre:""});}catch(e){alert("Gagal: "+e.message);}});
+$("songList").innerHTML=list.map(s=>'<div class="row" style="padding:10px 0;border-bottom:1px solid rgba(56,189,248,.2)"><span style="flex:1"><b>'+esc(s.title)+'</b><br><span class="note">'+esc(s.artist)+(s.genre?" · "+esc(s.genre):"")+'</span></span>'
     +'<button class="btn ghost" data-edit="'+s.id+'" type="button">Edit</button>'
     +'<button class="btn ghost" data-del="'+s.id+'" type="button">Hapus</button></div>').join("")||'<p class="note">Tidak ada chord.</p>';
   document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{
